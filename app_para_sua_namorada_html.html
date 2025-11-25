@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>para o meu Amor 💖</title>
+  <style>
+    :root{--bg:#fff0f6;--card:#ffffff;--accent:#ff6b9a;--muted:#7b7b7b}
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;background:linear-gradient(180deg,#fff0f6 0%, #fff 40%);color:#222}
+    .container{max-width:980px;margin:28px auto;padding:20px}
+    .card{background:var(--card);border-radius:14px;box-shadow:0 8px 24px rgba(15,15,15,0.06);padding:18px}
+    header{display:flex;justify-content:space-between;align-items:center}
+    h1{margin:0;font-size:20px}
+    p.lead{margin:4px 0 0;color:var(--muted);font-size:13px}
+    .grid{display:grid;grid-template-columns:2fr 1fr;gap:16px;margin-top:18px}
+
+    /* Notes */
+    .notes-list{display:flex;flex-direction:column;gap:10px}
+    .note{background:#fff6fb;border-radius:10px;padding:12px;display:flex;justify-content:space-between;align-items:center}
+    .note .text{font-size:14px}
+    .note button{background:transparent;border:0;color:#e14a76;font-weight:600;cursor:pointer}
+    .add-row{display:flex;gap:8px;margin-top:8px}
+    input[type=text]{flex:1;padding:10px;border-radius:10px;border:1px solid #efe4eb}
+    button.primary{background:var(--accent);color:#fff;border:0;padding:10px 14px;border-radius:10px;cursor:pointer}
+
+    /* sidebar */
+    .sidebar .section{margin-bottom:12px}
+    .reminder{background:#fff; padding:8px;border-radius:8px;border:1px dashed #ffe6ef;font-size:13px}
+    .gallery{display:flex;gap:8px;flex-wrap:wrap}
+    .thumb{width:64px;height:64px;border-radius:8px;background:#f7e9ef;display:flex;align-items:center;justify-content:center;font-size:11px;color:#b35b79}
+
+    /* ideas */
+    .ideas{display:flex;gap:10px;margin-top:14px}
+    .idea{flex:1;padding:12px;border-radius:10px;border:1px solid #f0d7df;text-align:center}
+
+    footer{margin-top:14px;text-align:center;color:var(--muted);font-size:13px}
+
+    /* modal */
+    .modal-wrap{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,0.35);}
+    .modal{background:var(--card);padding:18px;border-radius:12px;max-width:420px;width:92%}
+
+    /* responsive */
+    @media (max-width:720px){.grid{grid-template-columns:1fr}.ideas{flex-direction:column}}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+      <header>
+        <div>
+          <h1>para o meu Amor 💖</h1>
+          <p class="lead">"Meu lugar favorito se tornou seus abraços", "O sorriso é meu, o motivo é você", "Eu quero compartilhar a minha vida com você", e "A sua luz ilumina todo mundo à sua volta.</p>
+        </div>
+        <div style="text-align:right">
+          <div style="font-size:13px;color:var(--muted)">Para:</div>
+          <div id="owner" style="font-weight:700">lilian</div>
+        </div>
+      </header>
+
+      <div class="grid">
+        <!-- main -->
+        <div>
+          <section class="notes card" style="margin-top:12px">
+            <h3 style="margin:0 0 10px 0">Bilhetes e recados</h3>
+            <div class="notes-list" id="notesList"></div>
+
+            <div class="add-row">
+              <input id="noteInput" type="text" placeholder="Escreva algo doce...">
+              <button id="addNoteBtn" class="primary">Adicionar</button>
+            </div>
+          </section>
+
+          <section class="ideas card" style="margin-top:12px">
+            <div class="idea">faz coisas comigo</div>
+            <div class="idea">Maratona do filme favorito</div>
+            <div class="idea">joga qual quer jogos</div>
+          </section>
+        </div>
+
+        <!-- sidebar -->
+        <aside class="sidebar">
+          <div class="section card">
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <strong>Lembretes</strong>
+              <button id="addReminderBtn" style="background:transparent;border:0;color:var(--accent);cursor:pointer">+ novo</button>
+            </div>
+            <div id="reminders" style="margin-top:8px;display:flex;flex-direction:column;gap:8px"></div>
+          </div>
+
+          <div class="section card">
+            <strong>Galeria</strong>
+            <div class="gallery" style="margin-top:8px" id="gallery"></div>
+            <div style="margin-top:8px;text-align:center"><button id="addPhotoBtn" class="primary" style="padding:8px 10px;">Adicionar (simulado)</button></div>
+          </div>
+
+          <div class="section card" style="text-align:center">
+            <strong>Surpresa</strong>
+            <p style="color:var(--muted);font-size:13px">Enviar um elogio aleatório pra alegrar o dia.</p>
+            <button id="surpriseBtn" class="primary" style="width:100%">Enviar surpresa</button>
+          </div>
+        </aside>
+      </div>
+
+      <footer class="card" style="margin-top:12px">Feito com carinho 💌</footer>
+    </div>
+  </div>
+
+  <!-- modal template -->
+  <template id="modalTpl">
+    <div class="modal-wrap">
+      <div class="modal">
+        <h3 id="modalTitle"></h3>
+        <p id="modalText"></p>
+        <div style="text-align:right;margin-top:12px">
+          <button id="modalClose" style="padding:8px 12px;border-radius:8px;border:0;background:var(--accent);color:#fff;">Ok</button>
+        </div>
+      </div>
+    </div>
+  </template>
+
+  <script>
+    // Simple single-file app with localStorage persistence
+    const NOTES_KEY = 'app_amor_notes_v1';
+    const REM_KEY = 'app_amor_rem_v1';
+    const PH_KEY = 'app_amor_ph_v1';
+
+    // initial state
+    const defaultNotes = [
+      {id: Date.now()-20000, text: 'Bom dia, amor! 😘'},
+      {id: Date.now()-10000, text: 'Te amo muito.'}
+    ];
+
+    function read(key, fallback) {
+      try { const raw = localStorage.getItem(key); return raw ? JSON.parse(raw) : fallback; } catch(e){return fallback}
+    }
+    function write(key, val){localStorage.setItem(key, JSON.stringify(val))}
+
+    let notes = read(NOTES_KEY, defaultNotes);
+    let reminders = read(REM_KEY, [{id:1,text:'ver filme sexta'},{id:2,text:'faz coisas juntos'}]);
+    let photos = read(PH_KEY, [{id:1,label:'Ir na minha casa'},{id:2,label:'Viagem juntos'}]);
+
+    const notesList = document.getElementById('notesList');
+    const remindersEl = document.getElementById('reminders');
+    const galleryEl = document.getElementById('gallery');
+
+    function renderNotes(){
+      notesList.innerHTML = '';
+      notes.slice().reverse().forEach(n=>{
+        const div = document.createElement('div'); div.className='note';
+        const span = document.createElement('div'); span.className='text'; span.textContent = n.text;
+        const btn = document.createElement('button'); btn.textContent='Apagar'; btn.onclick = ()=>{ notes = notes.filter(x=>x.id!==n.id); write(NOTES_KEY,notes); renderNotes(); }
+        div.appendChild(span); div.appendChild(btn); notesList.appendChild(div);
+      });
+    }
+
+    function renderReminders(){
+      remindersEl.innerHTML='';
+      reminders.forEach(r=>{ const d=document.createElement('div'); d.className='reminder'; d.textContent=r.text; remindersEl.appendChild(d); })
+    }
+
+    function renderGallery(){
+      galleryEl.innerHTML='';
+      photos.forEach(p=>{ const d=document.createElement('div'); d.className='thumb'; d.textContent=p.label; galleryEl.appendChild(d) })
+    }
+
+    // actions
+    document.getElementById('addNoteBtn').onclick = ()=>{
+      const input = document.getElementById('noteInput'); const text = input.value.trim();
+      if(!text) return; notes.push({id:Date.now(),text}); write(NOTES_KEY,notes); input.value=''; renderNotes();
+    }
+
+    document.getElementById('addReminderBtn').onclick = ()=>{
+      const text = prompt('Nova lembrança (ex: Comprar ingresso):'); if(text && text.trim()){ reminders.push({id:Date.now(),text:text.trim()}); write(REM_KEY, reminders); renderReminders(); }
+    }
+
+    document.getElementById('addPhotoBtn').onclick = ()=>{
+      const label = prompt('Descrição da foto (simulação):'); if(label && label.trim()){ photos.push({id:Date.now(),label:label.trim()}); write(PH_KEY, photos); renderGallery(); }
+    }
+
+    document.getElementById('surpriseBtn').onclick = ()=>{
+      const compliments = [
+        'Você é a razão do meu sorriso.',
+        'Adoro quando você ri da minha piada ruim.',
+        'Seu abraço é meu lugar favorito.',
+        'Você brilha mais que todas as estrelas.',
+        'Obrigado por ser tão você.'
+      ];
+      const pick = compliments[Math.floor(Math.random()*compliments.length)];
+      showModal('Surpresa!', pick);
+    }
+
+    // modal helper
+    function showModal(title, text){
+      const tpl = document.getElementById('modalTpl'); const node = tpl.content.cloneNode(true);
+      node.querySelector('#modalTitle').textContent = title; node.querySelector('#modalText').textContent = text;
+      const close = node.querySelector('#modalClose'); close.onclick = ()=>{ document.body.removeChild(container); }
+      const container = node.querySelector('.modal-wrap'); document.body.appendChild(container);
+    }
+
+    // initial render
+    renderNotes(); renderReminders(); renderGallery();
+
+    // expose a small API to change owner name from console if you want
+    window.appAmor = { setOwner(name){ document.getElementById('owner').textContent = name } }
+  </script>
+</body>
+</html>
